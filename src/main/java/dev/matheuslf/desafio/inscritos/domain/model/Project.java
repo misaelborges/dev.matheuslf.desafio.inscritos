@@ -1,21 +1,19 @@
 package dev.matheuslf.desafio.inscritos.domain.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import org.hibernate.annotations.CreationTimestamp;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
-@Entity
+@Entity(name = "projects")
+@Table(name = "projects")
 public class Project {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+
     private String description;
     private LocalDate startDate;
     private LocalDate endDate;
