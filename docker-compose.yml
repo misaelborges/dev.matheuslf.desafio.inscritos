@@ -1,0 +1,9 @@
+services:
+  desafio_db:
+    image: postgres:18.0-alpine
+    environment:
+      POSTGRES_DB: desafio_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+    ports:
+      - "5433:5432"
