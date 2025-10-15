@@ -22,6 +22,9 @@ public class Task {
     @Enumerated(EnumType.STRING)
     private Priority priorityEnum;
     private LocalDate localDate;
+
+    @ManyToOne
+    @JoinColumn(name = "project_id")
     private Project projectId;
 
     public Task() {
