@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
-public class ProjectRequest {
+public class ProjectRequestDTO {
 
     @NotBlank(message = "nome é obrigatório")
     @Size(min = 3, max = 100)
@@ -14,10 +14,10 @@ public class ProjectRequest {
     private LocalDate startDate;
     private LocalDate endDate;
 
-    public ProjectRequest() {
+    public ProjectRequestDTO() {
     }
 
-    public ProjectRequest(String name, String description, LocalDate startDate, LocalDate endDate) {
+    public ProjectRequestDTO(String name, String description, LocalDate startDate, LocalDate endDate) {
         this.name = name;
         this.description = description;
         this.startDate = startDate;

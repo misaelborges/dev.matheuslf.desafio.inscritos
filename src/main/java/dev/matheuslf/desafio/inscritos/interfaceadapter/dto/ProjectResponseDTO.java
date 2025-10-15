@@ -2,7 +2,7 @@ package dev.matheuslf.desafio.inscritos.interfaceadapter.dto;
 
 import java.time.LocalDate;
 
-public class ProjectResponse {
+public class ProjectResponseDTO {
 
     private Long id;
     private String name;
@@ -10,10 +10,10 @@ public class ProjectResponse {
     private LocalDate startDate;
     private LocalDate endDate;
 
-    public ProjectResponse() {
+    public ProjectResponseDTO() {
     }
 
-    public ProjectResponse(Long id, String name, String description, LocalDate startDate, LocalDate endDate) {
+    public ProjectResponseDTO(Long id, String name, String description, LocalDate startDate, LocalDate endDate) {
         this.id = id;
         this.name = name;
         this.description = description;

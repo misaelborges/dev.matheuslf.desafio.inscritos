@@ -3,15 +3,12 @@ package dev.matheuslf.desafio.inscritos.interfaceadapter.dto;
 import dev.matheuslf.desafio.inscritos.domain.model.Project;
 import dev.matheuslf.desafio.inscritos.domain.model.enums.Priority;
 import dev.matheuslf.desafio.inscritos.domain.model.enums.Status;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
-public class TaskRequest {
+public class TaskResponseDTO {
 
-    @NotBlank(message = "Título é obrigatório")
-    @Size(min = 5, max = 150)
+    private Long id;
     private String title;
     private String description;
     private Status statusEnum;
@@ -19,16 +16,25 @@ public class TaskRequest {
     private LocalDate localDate;
     private Project projectId;
 
-    public TaskRequest() {
+    public TaskResponseDTO() {
     }
 
-    public TaskRequest(String title, String description, Status statusEnum, Priority priorityEnum, LocalDate localDate, Project projectId) {
+    public TaskResponseDTO(Long id, String title, String description, Status statusEnum, Priority priorityEnum, LocalDate localDate, Project projectId) {
+        this.id = id;
         this.title = title;
         this.description = description;
         this.statusEnum = statusEnum;
         this.priorityEnum = priorityEnum;
         this.localDate = localDate;
         this.projectId = projectId;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTitle() {
