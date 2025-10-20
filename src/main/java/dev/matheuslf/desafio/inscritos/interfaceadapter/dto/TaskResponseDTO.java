@@ -13,19 +13,19 @@ public class TaskResponseDTO {
     private String description;
     private Status statusEnum;
     private Priority priorityEnum;
-    private LocalDate localDate;
+    private LocalDate dueDate;
     private Project projectId;
 
     public TaskResponseDTO() {
     }
 
-    public TaskResponseDTO(Long id, String title, String description, Status statusEnum, Priority priorityEnum, LocalDate localDate, Project projectId) {
+    public TaskResponseDTO(Long id, String title, String description, Status statusEnum, Priority priorityEnum, LocalDate dueDate, Project projectId) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.statusEnum = statusEnum;
         this.priorityEnum = priorityEnum;
-        this.localDate = localDate;
+        this.dueDate = dueDate;
         this.projectId = projectId;
     }
 
@@ -69,12 +69,12 @@ public class TaskResponseDTO {
         this.priorityEnum = priorityEnum;
     }
 
-    public LocalDate getLocalDate() {
-        return localDate;
+    public LocalDate getDueDate() {
+        return dueDate;
     }
 
-    public void setLocalDate(LocalDate localDate) {
-        this.localDate = localDate;
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
     public Project getProjectId() {
