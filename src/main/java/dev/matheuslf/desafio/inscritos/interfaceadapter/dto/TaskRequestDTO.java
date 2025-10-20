@@ -1,6 +1,5 @@
 package dev.matheuslf.desafio.inscritos.interfaceadapter.dto;
 
-import dev.matheuslf.desafio.inscritos.domain.model.Project;
 import dev.matheuslf.desafio.inscritos.domain.model.enums.Priority;
 import dev.matheuslf.desafio.inscritos.domain.model.enums.Status;
 import jakarta.validation.constraints.NotBlank;
@@ -16,18 +15,18 @@ public class TaskRequestDTO {
     private String description;
     private Status statusEnum;
     private Priority priorityEnum;
-    private LocalDate localDate;
-    private Project projectId;
+    private LocalDate dueDate;
+    private Long projectId;
 
     public TaskRequestDTO() {
     }
 
-    public TaskRequestDTO(String title, String description, Status statusEnum, Priority priorityEnum, LocalDate localDate, Project projectId) {
+    public TaskRequestDTO(String title, String description, Status statusEnum, Priority priorityEnum, LocalDate dueDate, Long projectId) {
         this.title = title;
         this.description = description;
         this.statusEnum = statusEnum;
         this.priorityEnum = priorityEnum;
-        this.localDate = localDate;
+        this.dueDate = dueDate;
         this.projectId = projectId;
     }
 
@@ -63,19 +62,19 @@ public class TaskRequestDTO {
         this.priorityEnum = priorityEnum;
     }
 
-    public LocalDate getLocalDate() {
-        return localDate;
+    public LocalDate getDueDate() {
+        return dueDate;
     }
 
-    public void setLocalDate(LocalDate localDate) {
-        this.localDate = localDate;
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
-    public Project getProjectId() {
+    public Long getProjectId() {
         return projectId;
     }
 
-    public void setProjectId(Project projectId) {
+    public void setProjectId(Long projectId) {
         this.projectId = projectId;
     }
 }
