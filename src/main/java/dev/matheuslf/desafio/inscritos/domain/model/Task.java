@@ -7,7 +7,8 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.Objects;
 
-@Entity
+@Entity(name = "tasks")
+@Table(name = "tasks")
 public class Task {
 
     @Id
@@ -17,27 +18,33 @@ public class Task {
     private String description;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "status")
     private Status statusEnum;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "priority")
     private Priority priorityEnum;
-    private LocalDate localDate;
+    private LocalDate dueDate;
 
     @ManyToOne
     @JoinColumn(name = "project_id")
     private Project projectId;
 
+    private Boolean active;
+
     public Task() {
     }
 
-    public Task(Long id, String title, String description, Status statusEnum, Priority priorityEnum, LocalDate localDate, Project projectId) {
+    public Task(Long id, String title, String description, Status statusEnum, Priority priorityEnum, LocalDate dueDate,
+                Project projectId, Boolean active) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.statusEnum = statusEnum;
         this.priorityEnum = priorityEnum;
-        this.localDate = localDate;
+        this.dueDate = dueDate;
         this.projectId = projectId;
+        this.active = active;
     }
 
     public Long getId() {
@@ -80,12 +87,12 @@ public class Task {
         this.priorityEnum = priorityEnum;
     }
 
-    public LocalDate getLocalDate() {
-        return localDate;
+    public LocalDate getDueDate() {
+        return dueDate;
     }
 
-    public void setLocalDate(LocalDate localDate) {
-        this.localDate = localDate;
+    public void setDueDate(LocalDate dueDate) {
+        this.dueDate = dueDate;
     }
 
     public Project getProjectId() {
@@ -94,6 +101,14 @@ public class Task {
 
     public void setProjectId(Project projectId) {
         this.projectId = projectId;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 
     @Override
